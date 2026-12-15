@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+*secret*
+# 원본 고해상도 사진은 저장소 밖에서 관리 (웹용으로 줄인 사진만 커밋)
+originals/

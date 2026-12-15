@@ -1,0 +1,88 @@
+/* 시안 4. 필름 무드 (다크) */
+
+:root {
+  --page-bg: #08090b;
+  --bg: #121418;
+  --surface: #1b1e24;
+  --text: #ece6dc;
+  --muted: #8f8a82;
+  --line: #2b2f37;
+  --accent: #e0a96d;
+  --on-accent: #16130f;
+  --sun: #e07a6a;
+  --radius: 6px;
+  --map-bg: #1d2027;
+  --map-road: #2c313a;
+  --map-grid: rgba(255, 255, 255, .03);
+  --font-body: 'Noto Serif KR', serif;
+  --font-en: 'Cormorant Garamond', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body { font-weight: 300; }
+.invitation { text-align: center; }
+section { padding: 80px 24px; }
+
+.scene { font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; color: var(--accent); }
+.section-title { margin: 8px 0 36px; font-size: 20px; font-weight: 500; }
+
+/* 표지: 레터박스 */
+.cover { background: #000; }
+.cover-bar { display: flex; justify-content: space-between; padding: calc(18px + env(safe-area-inset-top)) 20px 18px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; color: var(--muted); }
+.cover-frame { margin: 0; }
+.cover-frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.cover-credit { padding: 36px 24px 56px; }
+.cover-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: .3em; color: var(--muted); }
+.cover-names { margin: 14px 0 20px; font-family: var(--font-en); font-size: 44px; font-weight: 400; line-height: 1.05; letter-spacing: .01em; }
+.cover-names span { display: block; }
+.cover-names em { display: block; font-size: 22px; color: var(--accent); }
+.cover-info { font-size: 13px; line-height: 1.9; color: var(--muted); }
+
+/* 인사말 */
+.greeting-text p { font-size: 15px; line-height: 2.1; }
+.greeting-text p + p { margin-top: 24px; }
+.family { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.family-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 14px; }
+.family-row + .family-row { margin-top: 10px; }
+.family-rel { color: var(--muted); }
+.family-name { font-size: 17px; font-weight: 500; }
+
+/* 날짜 */
+.when { background: #0c0d10; }
+.when-dday { font-family: var(--font-en); font-size: 72px; line-height: 1; color: var(--accent); }
+.when .countdown { margin: 28px 0 40px; }
+.when .countdown strong { font-family: var(--font-mono); font-size: 22px; }
+.when .countdown span { font-family: var(--font-mono); }
+.when-date { margin-bottom: 20px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); }
+.when .calendar { padding: 16px 8px; border: 1px solid var(--line); border-radius: var(--radius); }
+.when .cal-grid .is-day { border-radius: 4px; }
+
+/* 갤러리: 필름 스트립 */
+.gallery-section { padding-left: 0; padding-right: 0; }
+.filmstrip {
+  position: relative;
+  padding: 26px 0;
+  background-color: #050505;
+  background-image:
+    radial-gradient(circle at center, #121418 0 3px, transparent 3.5px),
+    radial-gradient(circle at center, #121418 0 3px, transparent 3.5px);
+  background-size: 18px 12px, 18px 12px;
+  background-position: 0 7px, 0 calc(100% - 7px);
+  background-repeat: repeat-x;
+}
+.filmstrip { padding-left: 10px; padding-right: 10px; }
+.gallery { --gallery-gap: 6px; --gallery-radius: 2px; }
+.gallery-item img { filter: saturate(.85) contrast(1.05); }
+.gallery-more { width: calc(100% - 48px); margin: 16px 24px 0; }
+
+/* 오시는 길 */
+.venue-name { font-size: 16px; font-weight: 500; }
+.venue-address { margin: 4px 0 24px; font-size: 14px; color: var(--muted); }
+.map-place { background: var(--bg); }
+
+/* 마무리 */
+.closing { padding: 96px 24px calc(80px + env(safe-area-inset-bottom)); background: #000; }
+.closing-end { font-family: var(--font-en); font-size: 36px; font-style: italic; }
+.closing-text { margin: 10px 0 36px; font-size: 14px; color: var(--muted); }
+.closing .btn { border-color: #3a3f48; background: transparent; }
+.closing .btn--solid { border-color: var(--accent); background: var(--accent); }

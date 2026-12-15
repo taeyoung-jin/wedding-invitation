@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>모바일 청첩장</title>
+  <meta name="description" content="2027년 5월 22일 토요일 오후 1시, 더그레이스 웨딩홀">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="김도윤 ♥ 박서연 결혼합니다">
+  <meta property="og:description" content="2027년 5월 22일 토요일 오후 1시, 더그레이스 웨딩홀">
+  <meta name="theme-color" content="#121418">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+KR:wght@300;500&family=IBM+Plex+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="film">
+  <main class="invitation">
+    <header class="cover">
+      <p class="cover-bar"><span>SCENE 01</span><span data-bind="date.dot"></span></p>
+      <figure class="cover-frame">
+        <img data-photo="cover" alt="신랑 신부 메인 사진" fetchpriority="high">
+      </figure>
+      <div class="cover-credit">
+        <p class="cover-kicker">A WEDDING STORY OF</p>
+        <h1 class="cover-names">
+          <span data-bind="groom.enName"></span>
+          <em>and</em>
+          <span data-bind="bride.enName"></span>
+        </h1>
+        <p class="cover-info"><span data-bind="date.full"></span> <span data-bind="date.time"></span></p>
+        <p class="cover-info"><span data-bind="venue.name"></span> <span data-bind="venue.hall"></span></p>
+      </div>
+    </header>
+
+    <section class="greeting reveal">
+      <p class="scene">SCENE 02</p>
+      <h2 class="section-title">초대의 글</h2>
+      <div class="greeting-text" id="greeting"></div>
+      <div class="family" id="family"></div>
+    </section>
+
+    <section class="when reveal">
+      <p class="scene">SCENE 03</p>
+      <h2 class="section-title">그날까지</h2>
+      <p class="when-dday" data-bind="dday"></p>
+      <div class="countdown" id="countdown">
+        <div><strong data-unit="d">0</strong><span>DAYS</span></div>
+        <div><strong data-unit="h">00</strong><span>HOURS</span></div>
+        <div><strong data-unit="m">00</strong><span>MIN</span></div>
+        <div><strong data-unit="s">00</strong><span>SEC</span></div>
+      </div>
+      <p class="when-date"><span data-bind="date.en"></span></p>
+      <div class="calendar" id="calendar"></div>
+    </section>
+
+    <section class="gallery-section reveal">
+      <p class="scene">SCENE 04</p>
+      <h2 class="section-title">필름 속 우리</h2>
+      <div class="filmstrip">
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <section class="location reveal">
+      <p class="scene">SCENE 05</p>
+      <h2 class="section-title">오시는 길</h2>
+      <p class="venue-name"><span data-bind="venue.name"></span> <span data-bind="venue.hall"></span></p>
+      <p class="venue-address">
+        <span data-bind="venue.address"></span>
+        <button class="text-btn" type="button" data-action="copy-address">복사</button>
+      </p>
+      <div class="map" id="map" role="img" aria-label="예식장 위치 안내 지도">
+        <div class="map-fallback"><span class="map-pin"></span><span class="map-place" data-bind="venue.name"></span></div>
+      </div>
+      <div class="map-buttons" id="map-buttons"></div>
+      <div class="transport" id="transport"></div>
+    </section>
+
+    <section class="info-section reveal">
+      <p class="scene">SCENE 06</p>
+      <h2 class="section-title">안내사항</h2>
+      <div id="info"></div>
+    </section>
+
+
+    <section class="guestbook-section reveal">
+      <p class="scene">SCENE 07</p>
+      <h2 class="section-title">방명록</h2>
+      <div id="guestbook"></div>
+    </section>
+
+    <section class="account reveal">
+      <p class="scene">SCENE 08</p>
+      <h2 class="section-title">마음 전하실 곳</h2>
+      <div id="accounts"></div>
+    </section>
+
+    <footer class="closing">
+      <p class="closing-end">The Beginning</p>
+      <p class="closing-text">저희의 다음 장면에 함께해 주세요.</p>
+      <div class="share-buttons">
+        <button class="btn btn--solid" type="button" data-action="share">청첩장 공유하기</button>
+        <button class="btn" type="button" data-action="copy-link">링크 복사</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../assets/js/config.js" defer></script>
+  <script src="../../assets/js/app.js" defer></script>
+</body>
+</html>

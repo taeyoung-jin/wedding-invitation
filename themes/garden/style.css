@@ -1,0 +1,76 @@
+/* 시안 3. 보태니컬 가든 */
+
+:root {
+  --page-bg: #dfe3d6;
+  --bg: #f3f4ec;
+  --surface: #fbfbf6;
+  --text: #2f3a2c;
+  --muted: #74806c;
+  --line: #dde2d2;
+  --accent: #6b7f5e;
+  --on-accent: #fff;
+  --sun: #b46a5e;
+  --radius: 16px;
+  --map-bg: #e7ebdc;
+  --map-road: #fbfbf6;
+  --map-grid: rgba(107, 127, 94, .08);
+  --font-body: 'Gowun Dodum', sans-serif;
+  --font-head: 'Gowun Batang', serif;
+  --font-en: 'Cormorant Garamond', serif;
+}
+
+.invitation { text-align: center; }
+section { padding: 72px 24px; }
+
+.section-label { font-family: var(--font-en); font-size: 17px; font-style: italic; color: var(--accent); }
+.section-title { margin: 2px 0 28px; font-family: var(--font-head); font-size: 21px; font-weight: 700; }
+.card { padding: 32px 22px; border-radius: var(--radius); background: var(--surface); }
+
+.sprig { display: block; width: 120px; height: 32px; margin: 0 auto; color: var(--accent); }
+.sprig--small { width: 90px; height: 24px; margin: 28px auto; opacity: .8; }
+
+/* 표지 */
+.cover { padding: 40px 32px 64px; }
+.cover-date { display: flex; align-items: baseline; justify-content: center; gap: 14px; margin-bottom: 24px; font-family: var(--font-en); font-size: 14px; letter-spacing: .12em; color: var(--muted); }
+.cover-date-main { font-size: 26px; font-style: italic; color: var(--text); }
+.cover-arch { margin: 0 auto 28px; padding: 8px; border: 1px solid var(--accent); border-radius: 999px 999px 0 0; }
+.cover-arch img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 999px 999px 0 0; }
+.cover-names { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 20px 0 14px; font-family: var(--font-head); font-size: 24px; font-weight: 700; }
+.cover-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.cover-info { font-size: 14px; color: var(--muted); }
+
+/* 인사말 */
+.greeting-text p { font-family: var(--font-head); font-size: 15px; line-height: 2.05; }
+.greeting-text p + p { margin-top: 20px; }
+.family-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 14px; }
+.family-row + .family-row { margin-top: 8px; }
+.family-rel { color: var(--muted); }
+.family-name { font-family: var(--font-head); font-size: 17px; }
+
+/* 날짜 */
+.when-date { margin-bottom: 20px; font-family: var(--font-head); font-size: 16px; line-height: 1.8; }
+.when .countdown { margin-top: 24px; }
+.when .countdown > div { padding: 10px 0; border-radius: 12px; background: var(--surface); }
+.when .countdown strong { font-family: var(--font-en); font-size: 26px; color: var(--accent); }
+.dday-text { margin-top: 20px; font-size: 14px; color: var(--muted); }
+.dday-pill { display: inline-block; margin-right: 4px; padding: 0 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; }
+
+/* 갤러리 */
+.gallery { --gallery-gap: 6px; --gallery-radius: 10px; }
+.gallery-more, .guestbook-form .btn { border-radius: 999px; }
+.section-desc { margin-bottom: 20px; font-family: var(--font-head); font-size: 14px; line-height: 1.9; color: var(--muted); }
+.tabs { border-radius: 999px; }
+.tab { border-radius: 999px; }
+
+/* 오시는 길 */
+.location .card { padding: 24px 16px 16px; }
+.venue-name { font-family: var(--font-head); font-size: 17px; font-weight: 700; }
+.venue-address { margin: 4px 0 20px; font-size: 14px; color: var(--muted); }
+.location .map { border-radius: 12px; }
+.location .map-btn { border-radius: 12px; background: var(--bg); border-color: transparent; }
+.transport { padding: 0 4px; }
+
+/* 마무리 */
+.closing { padding: 64px 24px calc(80px + env(safe-area-inset-bottom)); }
+.closing-text { margin: 24px 0 32px; font-family: var(--font-head); font-size: 16px; line-height: 2; }
+.closing .btn { border-radius: 999px; }

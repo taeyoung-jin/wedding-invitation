@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>모바일 청첩장</title>
+  <meta name="description" content="2027년 5월 22일 토요일 오후 1시, 더그레이스 웨딩홀">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="김도윤 ♥ 박서연 결혼합니다">
+  <meta property="og:description" content="2027년 5월 22일 토요일 오후 1시, 더그레이스 웨딩홀">
+  <meta name="theme-color" content="#fff9ee">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="crayon">
+  <!-- 크레파스 질감 필터와 스티커 모양 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="crayon-f" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="wob"/>
+        <feDisplacementMap in="SourceGraphic" in2="wob" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.4 .2" numOctaves="2" seed="8" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="mask"/>
+        <feComposite in="d" in2="mask" operator="in"/>
+      </filter>
+    </defs>
+    <symbol id="st-heart" viewBox="0 0 40 40">
+      <path d="M20 34 C4 24 4 10 13 8 C17 7 19 10 20 13 C21 10 23 7 27 8 C36 10 36 24 20 34 Z" fill="#f59bb3" stroke="#6b4f3f" stroke-width="2.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="st-star" viewBox="0 0 40 40">
+      <path d="M20 4 L24.5 15 L36 16 L27 23.5 L30 35 L20 28.5 L10 35 L13 23.5 L4 16 L15.5 15 Z" fill="#ffd35a" stroke="#6b4f3f" stroke-width="2.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="st-flower" viewBox="0 0 40 40">
+      <g stroke="#6b4f3f" stroke-width="2">
+        <circle cx="20" cy="9" r="7" fill="#c9b6ef"/><circle cx="30" cy="17" r="7" fill="#c9b6ef"/>
+        <circle cx="26" cy="29" r="7" fill="#c9b6ef"/><circle cx="14" cy="29" r="7" fill="#c9b6ef"/>
+        <circle cx="10" cy="17" r="7" fill="#c9b6ef"/><circle cx="20" cy="20" r="6" fill="#ffd35a"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <main class="invitation">
+    <header class="cover">
+      <svg class="sticker sticker--star cover-st1" aria-hidden="true"><use href="#st-star"/></svg>
+      <svg class="sticker sticker--flower cover-st2" aria-hidden="true"><use href="#st-flower"/></svg>
+      <p class="cover-hello">우리 결혼해요!</p>
+      <figure class="polaroid">
+        <span class="tape" aria-hidden="true"></span>
+        <img data-photo="cover" alt="신랑 신부 메인 그림" fetchpriority="high">
+      </figure>
+      <h1 class="cover-names">
+        <span data-bind="groom.name"></span>
+        <svg class="sticker sticker--heart" aria-hidden="true"><use href="#st-heart"/></svg>
+        <span data-bind="bride.name"></span>
+      </h1>
+      <p class="cover-date"><mark><span data-bind="date.dot"></span> <span data-bind="date.weekdayEn"></span></mark></p>
+      <p class="cover-info"><span data-bind="date.time"></span> · <span data-bind="venue.name"></span> <span data-bind="venue.hall"></span></p>
+    </header>
+
+    <section class="greeting reveal">
+      <h2 class="section-title"><span>초대합니다</span></h2>
+      <div class="note">
+        <div class="greeting-text" id="greeting"></div>
+        <div class="family" id="family"></div>
+      </div>
+    </section>
+
+    <section class="when reveal">
+      <h2 class="section-title"><span>언제냐면요</span></h2>
+      <p class="when-date"><span data-bind="date.full"></span> <span data-bind="date.time"></span></p>
+      <div class="note">
+        <div class="calendar" id="calendar"></div>
+      </div>
+      <div class="countdown" id="countdown">
+        <div><strong data-unit="d">0</strong><span>DAYS</span></div>
+        <div><strong data-unit="h">00</strong><span>HOUR</span></div>
+        <div><strong data-unit="m">00</strong><span>MIN</span></div>
+        <div><strong data-unit="s">00</strong><span>SEC</span></div>
+      </div>
+      <p class="dday-text" data-bind="dday.text"></p>
+    </section>
+
+    <section class="gallery-section reveal">
+      <h2 class="section-title"><span>우리의 그림일기</span></h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="location reveal">
+      <h2 class="section-title"><span>오시는 길</span></h2>
+      <p class="venue-name"><span data-bind="venue.name"></span> <span data-bind="venue.hall"></span></p>
+      <p class="venue-address">
+        <span data-bind="venue.address"></span>
+        <button class="text-btn" type="button" data-action="copy-address">복사</button>
+      </p>
+      <div class="map" id="map" role="img" aria-label="예식장 위치 안내 지도">
+        <div class="map-fallback"><span class="map-pin"></span><span class="map-place" data-bind="venue.name"></span></div>
+      </div>
+      <div class="map-buttons" id="map-buttons"></div>
+      <div class="transport" id="transport"></div>
+    </section>
+
+    <section class="info-section reveal">
+      <h2 class="section-title"><span>안내사항</span></h2>
+      <div id="info"></div>
+    </section>
+
+
+    <section class="guestbook-section reveal">
+      <h2 class="section-title"><span>방명록</span></h2>
+      <div id="guestbook"></div>
+    </section>
+
+    <section class="account reveal">
+      <h2 class="section-title"><span>마음 전하실 곳</span></h2>
+      <div id="accounts"></div>
+    </section>
+
+    <footer class="closing reveal">
+      <svg class="sticker sticker--star" aria-hidden="true"><use href="#st-star"/></svg>
+      <p class="closing-text">와 주셔서 고맙습니다.<br>행복하게 잘 살게요!</p>
+      <p class="closing-names"><span data-bind="groom.firstName"></span> ♥ <span data-bind="bride.firstName"></span></p>
+      <div class="share-buttons">
+        <button class="btn btn--solid" type="button" data-action="share">청첩장 공유하기</button>
+        <button class="btn" type="button" data-action="copy-link">링크 복사</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../assets/js/config.js" defer></script>
+  <script src="../../assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* 시안 5. 크레파스 (아기자기) */
+
+:root {
+  --page-bg: #f6ead6;
+  --bg: #fff9ee;
+  --surface: #ffffff;
+  --text: #5a4334;
+  --muted: #95806f;
+  --line: #efdcc6;
+  --ink: #6b4f3f;
+  --accent: #ef7c98;
+  --on-accent: #fff;
+  --sun: #e2557a;
+  --radius: 18px;
+  --map-bg: #f3f8e9;
+  --map-road: #fffdf6;
+  --map-grid: rgba(148, 209, 139, .12);
+  --font-body: 'Gowun Dodum', sans-serif;
+  --font-hand: 'Gaegu', cursive;
+}
+
+.invitation { text-align: center; }
+section { padding: 64px 24px; }
+
+.sticker { display: inline-block; filter: url(#crayon-f); }
+.sticker--heart { width: 34px; height: 34px; }
+.sticker--star, .sticker--flower { width: 44px; height: 44px; }
+
+/* 제목 밑 크레파스 물결 */
+.section-title { margin-bottom: 28px; font-family: var(--font-hand); font-size: 30px; font-weight: 700; line-height: 1.2; }
+.section-title span {
+  display: inline-block;
+  padding: 0 6px 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M3 7 Q 13 1 23 7 T 43 7 T 63 7 T 83 7 T 103 7 T 117 6' fill='none' stroke='%23ffd35a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center bottom / 100% 12px no-repeat;
+}
+.section-desc { margin-bottom: 20px; font-size: 14px; line-height: 1.9; color: var(--muted); }
+
+/* 공책 같은 카드 */
+.note { position: relative; padding: 28px 20px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
+
+/* 표지 */
+.cover { position: relative; padding: 44px 28px 56px; }
+.cover-st1 { position: absolute; top: 28px; left: 22px; transform: rotate(-14deg); }
+.cover-st2 { position: absolute; top: 300px; right: 16px; transform: rotate(10deg); z-index: 1; }
+.cover-hello { margin-bottom: 20px; font-family: var(--font-hand); font-size: 40px; font-weight: 700; color: var(--accent); }
+.polaroid { position: relative; margin: 0 8px; padding: 12px 12px 44px; background: #fff; box-shadow: 0 6px 18px rgba(107, 79, 63, .14); transform: rotate(-2deg); }
+.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.tape { position: absolute; top: -14px; left: 50%; width: 96px; height: 28px; background: rgba(159, 211, 242, .7); transform: translateX(-50%) rotate(3deg); }
+.cover-names { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; font-family: var(--font-hand); font-size: 34px; font-weight: 700; }
+.cover-date { margin-top: 10px; font-family: var(--font-hand); font-size: 24px; }
+.cover-date mark { padding: 0 8px; background: linear-gradient(transparent 45%, #fff0a6 45% 90%, transparent 90%); color: inherit; }
+.cover-info { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+/* 인사말 */
+.greeting-text p { font-size: 15px; line-height: 2; }
+.greeting-text p + p { margin-top: 18px; }
+.family { margin-top: 24px; padding-top: 20px; border-top: 2px dotted var(--line); }
+.family-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 14px; }
+.family-row + .family-row { margin-top: 6px; }
+.family-rel { color: var(--muted); }
+.family-name { font-family: var(--font-hand); font-size: 22px; }
+
+/* 날짜 */
+.when-date { margin: -12px 0 20px; font-size: 15px; }
+.when .cal-head span { font-family: var(--font-hand); font-size: 16px; }
+.when .cal-grid span { font-family: var(--font-hand); font-size: 18px; }
+.when .cal-grid .is-day { border: 2px dashed var(--ink); background: #ffd1dc; color: var(--text); }
+.when .countdown { gap: 8px; margin-top: 24px; }
+.when .countdown > div { padding: 8px 0 6px; border: 2px solid var(--ink); border-radius: 16px; transform: rotate(-2deg); }
+.when .countdown > div:nth-child(1) { background: #ffd1dc; }
+.when .countdown > div:nth-child(2) { background: #fff0a6; transform: rotate(2deg); }
+.when .countdown > div:nth-child(3) { background: #cdeec8; }
+.when .countdown > div:nth-child(4) { background: #cfe9fb; transform: rotate(2deg); }
+.when .countdown strong { font-family: var(--font-hand); font-size: 30px; font-weight: 700; line-height: 1.1; }
+.when .countdown span { color: var(--text); }
+.dday-text { margin-top: 20px; font-size: 14px; color: var(--muted); }
+
+/* 갤러리: 사진 붙인 느낌 */
+.gallery { --gallery-gap: 10px; --gallery-radius: 6px; }
+.gallery-item { border: 4px solid #fff; box-shadow: 0 3px 8px rgba(107, 79, 63, .14); }
+.gallery-item:nth-child(3n + 1) { transform: rotate(-1.5deg); }
+.gallery-item:nth-child(3n) { transform: rotate(1.5deg); }
+
+/* 오시는 길 */
+.venue-name { font-family: var(--font-hand); font-size: 24px; font-weight: 700; }
+.venue-address { margin: 2px 0 20px; font-size: 14px; color: var(--muted); }
+.map { border: 2px solid var(--ink); }
+.map-btn { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--line); }
+
+/* 공통 버튼: 크레파스 테두리 */
+.btn { border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--line); font-weight: 600; }
+.btn--solid { border-color: var(--ink); }
+.btn:active { box-shadow: none; transform: translate(2px, 2px); }
+.tabs { border: 2px solid var(--ink); border-radius: 999px; }
+.tab { border-radius: 999px; font-family: var(--font-hand); font-size: 20px; }
+.acc { border: 2px dashed var(--line); }
+.parking, .guestbook-form { border: 2px dashed var(--line); }
+.gb-name { font-family: var(--font-hand); font-size: 18px; }
+
+/* 마무리 */
+.closing { padding: 56px 24px calc(72px + env(safe-area-inset-bottom)); }
+.closing-text { margin-top: 12px; font-family: var(--font-hand); font-size: 26px; line-height: 1.5; }
+.closing-names { margin: 12px 0 28px; font-family: var(--font-hand); font-size: 22px; color: var(--accent); }

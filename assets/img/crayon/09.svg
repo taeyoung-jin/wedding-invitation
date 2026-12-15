@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs>
+<filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wob"/>
+<feDisplacementMap in="SourceGraphic" in2="wob" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1 .12" numOctaves="2" seed="9" result="grain"/>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="mask"/>
+<feComposite in="d" in2="mask" operator="in"/>
+</filter>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="2"/><feColorMatrix type="saturate" values="0"/>
+<feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer></filter>
+</defs><rect width="1200" height="1200" fill="#fdf7ea"/><g filter="url(#crayon)"><g transform="translate(1200,0) scale(-1,1)"><rect x="30" y="30" width="1140" height="1140" rx="40" fill="#fff3f5" stroke="#9fd3f2" stroke-width="6"/><circle cx="480.0" cy="624.0" r="204.00000000000003" fill="none" stroke="#ffd35a" stroke-width="42.00000000000001"/><circle cx="720.0" cy="624.0" r="204.00000000000003" fill="none" stroke="#ffa25c" stroke-width="36.0"/><path d="M432.0,384.0 l48.0,-72.0 l48.0,72.0 l-48.0,42.00000000000001 Z" fill="#9fd3f2" stroke="#6b4f3f" stroke-width="9"/><path d="M240.0,242.4 L240.0,357.6 M182.4,300.0 L297.6,300.0" stroke="#ffd35a" stroke-width="11.700000000000001" stroke-linecap="round"/><path d="M983.9999999999999,312.0 L983.9999999999999,408.0 M935.9999999999999,360.0 L1032.0,360.0" stroke="#ffd35a" stroke-width="11.700000000000001" stroke-linecap="round"/><path d="M936.0,902.4 L936.0,1017.6 M878.4,960.0 L993.6,960.0" stroke="#ffd35a" stroke-width="11.700000000000001" stroke-linecap="round"/><path d="M216.0,897.6 L216.0,974.4 M177.6,936.0 L254.4,936.0" stroke="#ffd35a" stroke-width="11.700000000000001" stroke-linecap="round"/></g></g><rect width="1200" height="1200" filter="url(#paper)"/><text x="1140" y="1144" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#6b4f3f" opacity=".45">SAMPLE 09</text></svg>

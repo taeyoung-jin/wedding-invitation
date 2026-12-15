@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>모바일 청첩장</title>
+  <meta name="description" content="2027년 5월 22일 토요일 오후 1시, 더그레이스 웨딩홀">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="김도윤 ♥ 박서연 결혼합니다">
+  <meta property="og:description" content="2027년 5월 22일 토요일 오후 1시, 더그레이스 웨딩홀">
+  <meta name="theme-color" content="#f3f4ec">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="garden">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sprig" viewBox="0 0 120 32">
+      <path d="M6 16 H114" stroke="currentColor" stroke-width="1" fill="none"/>
+      <path d="M28 16 C32 8 40 6 46 8 C42 14 36 16 28 16 Z M28 16 C32 24 40 26 46 24 C42 18 36 16 28 16 Z" fill="currentColor"/>
+      <path d="M50 16 C54 9 61 7 66 9 C62 14 57 16 50 16 Z M50 16 C54 23 61 25 66 23 C62 18 57 16 50 16 Z" fill="currentColor" opacity=".7"/>
+      <path d="M92 16 C88 8 80 6 74 8 C78 14 84 16 92 16 Z M92 16 C88 24 80 26 74 24 C78 18 84 16 92 16 Z" fill="currentColor" opacity=".85"/>
+      <circle cx="60" cy="16" r="2.4" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <main class="invitation">
+    <header class="cover">
+      <p class="cover-date">
+        <span data-bind="date.year"></span>
+        <span class="cover-date-main"><span data-bind="date.month"></span> / <span data-bind="date.day"></span></span>
+        <span data-bind="date.weekdayEn"></span>
+      </p>
+      <figure class="cover-arch">
+        <img data-photo="cover" alt="신랑 신부 메인 사진" fetchpriority="high">
+      </figure>
+      <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+      <h1 class="cover-names">
+        <span data-bind="groom.name"></span>
+        <span class="cover-dot" aria-hidden="true"></span>
+        <span data-bind="bride.name"></span>
+      </h1>
+      <p class="cover-info"><span data-bind="date.full"></span> <span data-bind="date.time"></span></p>
+      <p class="cover-info"><span data-bind="venue.name"></span> <span data-bind="venue.hall"></span></p>
+    </header>
+
+    <section class="greeting reveal">
+      <p class="section-label">Invitation</p>
+      <h2 class="section-title">초대합니다</h2>
+      <div class="card">
+        <div class="greeting-text" id="greeting"></div>
+        <svg class="sprig sprig--small" aria-hidden="true"><use href="#sprig"/></svg>
+        <div class="family" id="family"></div>
+      </div>
+    </section>
+
+    <section class="when reveal">
+      <p class="section-label">The Day</p>
+      <h2 class="section-title">예식 일시</h2>
+      <div class="card">
+        <p class="when-date"><span data-bind="date.full"></span><br><span data-bind="date.time"></span></p>
+        <div class="calendar" id="calendar"></div>
+      </div>
+      <div class="countdown" id="countdown">
+        <div><strong data-unit="d">0</strong><span>DAYS</span></div>
+        <div><strong data-unit="h">00</strong><span>HOUR</span></div>
+        <div><strong data-unit="m">00</strong><span>MIN</span></div>
+        <div><strong data-unit="s">00</strong><span>SEC</span></div>
+      </div>
+      <p class="dday-text"><span class="dday-pill" data-bind="dday"></span> <span data-bind="dday.text"></span></p>
+    </section>
+
+    <section class="gallery-section reveal">
+      <p class="section-label">Gallery</p>
+      <h2 class="section-title">함께한 계절</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="location reveal">
+      <p class="section-label">Location</p>
+      <h2 class="section-title">오시는 길</h2>
+      <div class="card">
+        <p class="venue-name"><span data-bind="venue.name"></span> <span data-bind="venue.hall"></span></p>
+        <p class="venue-address">
+          <span data-bind="venue.address"></span>
+          <button class="text-btn" type="button" data-action="copy-address">복사</button>
+        </p>
+        <div class="map" id="map" role="img" aria-label="예식장 위치 안내 지도">
+          <div class="map-fallback"><span class="map-pin"></span><span class="map-place" data-bind="venue.name"></span></div>
+        </div>
+        <div class="map-buttons" id="map-buttons"></div>
+      </div>
+      <div class="transport" id="transport"></div>
+    </section>
+
+    <section class="info-section reveal">
+      <p class="section-label">Information</p>
+      <h2 class="section-title">안내사항</h2>
+      <div id="info"></div>
+    </section>
+
+
+    <section class="guestbook-section reveal">
+      <p class="section-label">Guestbook</p>
+      <h2 class="section-title">방명록</h2>
+      <div id="guestbook"></div>
+    </section>
+
+    <section class="account reveal">
+      <p class="section-label">With Heart</p>
+      <h2 class="section-title">마음 전하실 곳</h2>
+      <div id="accounts"></div>
+    </section>
+
+    <footer class="closing reveal">
+      <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+      <p class="closing-text">저희 두 사람의 시작을<br>따뜻한 마음으로 지켜봐 주세요.</p>
+      <div class="share-buttons">
+        <button class="btn btn--solid" type="button" data-action="share">청첩장 공유하기</button>
+        <button class="btn" type="button" data-action="copy-link">링크 복사</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../assets/js/config.js" defer></script>
+  <script src="../../assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* 시안 1. 클래식 아이보리 */
+
+:root {
+  --page-bg: #ebe4d8;
+  --bg: #f7f2ea;
+  --surface: #fffcf7;
+  --text: #3d342b;
+  --muted: #8a7d6e;
+  --line: #e2d8c9;
+  --accent: #a68562;
+  --on-accent: #fff;
+  --sun: #b4655a;
+  --radius: 4px;
+  --map-bg: #efe8dc;
+  --map-road: #fffcf7;
+  --map-grid: rgba(166, 133, 98, .08);
+  --font-body: 'Nanum Myeongjo', serif;
+  --font-en: 'Cormorant Garamond', serif;
+}
+
+.invitation { text-align: center; }
+
+.section-label {
+  margin-bottom: 10px;
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.section-title { margin-bottom: 36px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.section-desc { margin: -16px 0 28px; font-size: 14px; color: var(--muted); }
+
+/* 표지 */
+.cover { padding: 56px 28px 64px; }
+.cover-eyebrow { margin-bottom: 28px; font-family: var(--font-en); font-size: 13px; letter-spacing: .4em; color: var(--muted); }
+.cover-photo { margin: 0; padding: 10px; border: 1px solid var(--line); background: var(--surface); }
+.cover-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.cover-names { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 40px; font-size: 24px; font-weight: 700; letter-spacing: .04em; }
+.cover-and { font-size: 13px; font-weight: 400; color: var(--muted); }
+.cover-info { margin-top: 16px; font-size: 14px; line-height: 1.9; color: var(--muted); }
+
+/* 인사말 */
+.greeting { background: var(--surface); }
+.greeting-text p { font-size: 15px; line-height: 2.1; }
+.greeting-text p + p { margin-top: 24px; }
+.ornament { width: 1px; height: 48px; margin: 40px auto; background: var(--accent); opacity: .5; }
+.family-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; font-size: 15px; }
+.family-row + .family-row { margin-top: 10px; }
+.family-rel { font-size: 13px; color: var(--muted); }
+.family-name { min-width: 2.6em; text-align: left; font-size: 17px; }
+
+/* 날짜 */
+.when-time { margin: -28px 0 32px; font-size: 14px; color: var(--muted); }
+.when .calendar { padding: 20px 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.when .countdown { margin-top: 36px; }
+.when .countdown strong { font-family: var(--font-en); font-size: 30px; }
+.dday-text { margin-top: 20px; font-size: 14px; color: var(--muted); }
+
+/* 갤러리 */
+.gallery-section { background: var(--surface); }
+.gallery-more { font-family: var(--font-body); }
+
+/* 오시는 길 */
+.venue-name { font-size: 16px; font-weight: 700; }
+.venue-address { margin: 4px 0 24px; font-size: 14px; color: var(--muted); }
+
+/* 마무리 */
+.info-section, .guestbook-section, .closing { background: var(--surface); }
+.closing { padding: 80px 28px calc(80px + env(safe-area-inset-bottom)); }
+.closing-text { font-size: 15px; line-height: 2; }
+.closing-names { margin: 20px 0 36px; font-family: var(--font-en); font-size: 18px; color: var(--accent); }
