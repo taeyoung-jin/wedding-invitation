@@ -46,14 +46,13 @@
 .greeting-text p { font-size: 15px; line-height: 2.1; }
 .greeting-text p + p { margin-top: 24px; }
 .ornament { width: 1px; height: 48px; margin: 40px auto; background: var(--accent); opacity: .5; }
-/* 두 줄의 칸 너비를 함께 맞춰 줄 길이를 같게 한다. "의"는 성함에 붙이고 "아들/딸"은 칸 가운데에 둔다 */
-.family { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 10px 0; align-items: baseline; }
-.family-row { display: contents; font-size: 15px; }
-.family-parents, .family-of, .family-kind, .family-name { white-space: nowrap; }
-.family-parents, .family-name { text-align: justify; text-align-last: justify; }
-.family-rel { display: contents; font-size: 13px; color: var(--muted); }
+/* 두 줄의 길이가 같도록 "아들/딸" 칸만 두 글자 너비로 고정한다.
+   글꼴이 늦게 도착해도 겹치지 않도록 grid 칸 너비 계산 대신 일반 글줄로 배치한다 */
+.family-row { font-size: 15px; white-space: nowrap; }
+.family-row + .family-row { margin-top: 10px; }
+.family-rel { font-size: 13px; color: var(--muted); }
 .family-of { margin-left: 1px; }
-.family-kind { margin: 0 8px 0 5px; }
+.family-kind { display: inline-block; width: 2em; margin: 0 8px 0 1px; text-align: center; }
 .family-name { font-size: 17px; color: var(--accent); }
 
 /* 날짜 */
