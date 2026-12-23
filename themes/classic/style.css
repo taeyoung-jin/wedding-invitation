@@ -1,9 +1,9 @@
 /* 시안 1. 클래식 아이보리 */
 
 :root {
-  --page-bg: #ebe4d8;
-  --bg: #f7f2ea;
-  --surface: #fffcf7;
+  --page-bg: #eef0f0;
+  --bg: #fcfdfd;
+  --surface: #fcfdfd;
   --text: #3d342b;
   --muted: #8a7d6e;
   --line: #e2d8c9;
@@ -12,7 +12,7 @@
   --sun: #b4655a;
   --radius: 4px;
   --map-bg: #efe8dc;
-  --map-road: #fffcf7;
+  --map-road: #fcfdfd;
   --map-grid: rgba(166, 133, 98, .08);
   --font-body: 'Nanum Myeongjo', serif;
   --font-en: 'Cormorant Garamond', serif;

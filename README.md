@@ -15,7 +15,7 @@ assets/js/config.js     이름·일시·장소·안내사항·계좌 등 모든 
 assets/js/app.js        달력, 카운트다운, 갤러리, 지도 앱 연결, 안내사항 탭·약도, 방명록, 복사·공유
 backend/apps-script.gs  방명록 저장용 Google Apps Script
 assets/css/base.css     공통 구조 스타일
-assets/img/photos/      사진 (cover + 01~24, 모든 시안 공통)
+assets/img/photos/      사진 (cover + 01~26, 모든 시안 공통)
 ```
 
 ## 로컬에서 보기
