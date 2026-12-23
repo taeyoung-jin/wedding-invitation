@@ -22,6 +22,15 @@
     return node;
   }
 
+  // 문구에서 **별표 두 개**로 감싼 부분만 굵게 표시한다
+  function elBold(tag, className, text) {
+    const node = el(tag, className);
+    text.split('**').forEach((part, i) => {
+      if (part) node.append(i % 2 ? el('strong', '', part) : part);
+    });
+    return node;
+  }
+
   /* ---------- 날짜 (한국 시간 기준) ---------- */
 
   const d = W.date;
@@ -101,9 +110,11 @@
     if (!root) return;
     [W.groom, W.bride].forEach((person) => {
       const row = el('p', 'family-row');
+      const rel = el('span', 'family-rel');
+      rel.append(el('span', 'family-of', '의'), ' ', el('span', 'family-kind', person.relation));
       row.append(
         el('span', 'family-parents', `${person.father} · ${person.mother}`),
-        el('span', 'family-rel', `의 ${person.relation}`),
+        rel,
         el('strong', 'family-name', person.firstName)
       );
       root.appendChild(row);
@@ -420,8 +431,8 @@
 
     const defs = svgEl('defs');
     const arrow = (kind) => {
-      const marker = svgEl('marker', { id: `sk-arrow-${kind}`, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 11, markerHeight: 11, orient: 'auto', markerUnits: 'userSpaceOnUse' });
-      marker.appendChild(svgEl('path', { d: 'M0,0 L10,5 L0,10 Z', class: `sk-arrow sk-arrow--${kind}` }));
+      const marker = svgEl('marker', { id: `sk-arrow-${kind}`, viewBox: '0 0 10 10', refX: 7, refY: 5, markerWidth: 10, markerHeight: 10, orient: 'auto', markerUnits: 'userSpaceOnUse' });
+      marker.appendChild(svgEl('path', { d: 'M3,1.2 L7,5 L3,8.8', class: `sk-arrow sk-arrow--${kind}` }));
       defs.appendChild(marker);
     };
     (isRoute ? ['car', 'walk'] : ['shuttle']).forEach(arrow);
@@ -451,8 +462,8 @@
     if (isRoute) {
       // 차: 용인IC → 사거리 유턴 → 예식장 / 도보: 고진역 → 다리 → 예식장
       add(
-        svgEl('path', { d: 'M28.5,4 V190 Q28.5,196 34,196 Q39.5,196 39.5,190 V125 H49', class: 'sk-route sk-route--car', 'marker-end': 'url(#sk-arrow-car)' }),
-        svgEl('path', { d: 'M178,180 V196 H112 V148', class: 'sk-route sk-route--walk', 'marker-end': 'url(#sk-arrow-walk)' }),
+        svgEl('path', { d: 'M28.5,4 V190 A5.5,5.5 0 0 0 39.5,190 V132 Q39.5,125 46.5,125 H47', class: 'sk-route sk-route--car', 'marker-end': 'url(#sk-arrow-car)' }),
+        svgEl('path', { d: 'M178,180 V188 Q178,196 170,196 H120 Q112,196 112,188 V150', class: 'sk-route sk-route--walk', 'marker-end': 'url(#sk-arrow-walk)' }),
         svgEl('text', { x: 50, y: 188, class: 'sk-label' }, '유턴'),
         svgEl('text', { x: 106, y: 168, class: 'sk-label sk-label--end' }, '도보 2분'),
         svgEl('circle', { cx: 55, cy: 216, r: 4, class: 'sk-landmark' }),
@@ -463,7 +474,7 @@
     } else {
       // 제1·제2주차장, 셔틀 정류장과 이동 경로 (제2주차장 → 다리 → 예식장)
       add(
-        svgEl('path', { d: 'M284,133 H230 L208,196 H34 V125 H48', class: 'sk-route', 'marker-end': 'url(#sk-arrow-shuttle)' }),
+        svgEl('path', { d: 'M284,133 H236 Q230,133 228,138.7 L210.6,188.4 Q208,196 200,196 H42 Q34,196 34,188 V133 Q34,125 42,125 H47', class: 'sk-route', 'marker-end': 'url(#sk-arrow-shuttle)' }),
         svgEl('circle', { cx: 62, cy: 164, r: 10, class: 'sk-badge' }),
         svgEl('text', { x: 62, y: 167.5, class: 'sk-badge-text' }, 'P1'),
         svgEl('text', { x: 77, y: 168, class: 'sk-label' }, '제1주차장'),
@@ -541,7 +552,7 @@
 
   function renderTrafficPanel(panel) {
     const t = W.info.traffic;
-    if (t.intro) panel.appendChild(el('p', 'info-intro', t.intro));
+    if (t.intro) panel.appendChild(elBold('p', 'info-intro', t.intro));
     const figure = el('figure', 'sketch');
     figure.append(buildSketch('parking'), buildLegend());
     panel.appendChild(figure);
@@ -554,7 +565,13 @@
     const tabs = [
       { id: 'meal', label: '식사', render: renderMealPanel },
       { id: 'traffic', label: '교통', render: renderTrafficPanel }
-    ];
+    ].filter((t) => W.info[t.id]);
+    if (tabs.length < 2) {
+      const only = el('div', 'info-single');
+      tabs.forEach((t) => t.render(only));
+      root.appendChild(only);
+      return;
+    }
     const list = el('div', 'tabs');
     list.setAttribute('role', 'tablist');
     list.setAttribute('aria-label', '안내사항');

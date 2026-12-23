@@ -155,11 +155,11 @@ section { padding: 80px 28px; }
 .sk-stop { fill: var(--sk-shuttle); }
 .sk-stop-text { fill: #fff; font-size: 9px; font-weight: 700; text-anchor: middle; }
 .sk-route { fill: none; stroke: var(--sk-shuttle); stroke-width: 2.5; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
-.sk-arrow { fill: var(--sk-shuttle); }
+.sk-arrow { fill: none; stroke: var(--sk-shuttle); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .sk-route--car { stroke: var(--sk-parking); stroke-dasharray: none; }
-.sk-arrow--car { fill: var(--sk-parking); }
+.sk-arrow--car { stroke: var(--sk-parking); }
 .sk-route--walk { stroke: var(--sk-rail); stroke-dasharray: 1 5; stroke-width: 3; }
-.sk-arrow--walk { fill: var(--sk-rail); }
+.sk-arrow--walk { stroke: var(--sk-rail); }
 .sk-label { fill: var(--text); font-size: 10.5px; font-weight: 600; }
 .sk-label--center { text-anchor: middle; }
 .sk-label--end { text-anchor: end; }
