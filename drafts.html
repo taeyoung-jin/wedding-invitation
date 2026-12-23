@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모바일 청첩장 시안</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+  <style>
+    :root { --bg: #ecebe8; --text: #1c1c1c; --muted: #6f6e6a; --line: #d6d4cf; --card: #f7f6f3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans KR', sans-serif; word-break: keep-all; }
+    header { max-width: 1320px; margin: 0 auto; padding: 48px 16px 24px; }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -.02em; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 20px; max-width: 1320px; margin: 0 auto; padding: 16px 16px 64px; }
+    .item { display: flex; flex-direction: column; align-items: center; }
+    .phone { position: relative; width: 300px; height: 626px; padding: 0; border: 10px solid #111; border-radius: 44px; background: #111; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, .14); }
+    .phone iframe { width: 390px; height: 844px; border: 0; transform: scale(.7179); transform-origin: 0 0; background: #fff; }
+    .meta { width: 300px; margin-top: 18px; }
+    .meta h2 { margin: 0; font-size: 17px; }
+    .meta h2 span { margin-right: 6px; color: var(--muted); font-weight: 400; }
+    .meta p { margin: 6px 0 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .meta a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>모바일 청첩장 시안</h1>
+    <p>휴대폰 화면 안에서 직접 스크롤해 볼 수 있습니다. 실제 기기에서는 각 시안의 '새 창으로 보기'를 눌러 확인해 주세요.</p>
+  </header>
+  <main class="grid">
+    <article class="item">
+      <div class="phone"><iframe src="themes/classic/" title="시안 1 클래식 아이보리" loading="lazy"></iframe></div>
+      <div class="meta">
+        <h2><span>01</span>클래식 아이보리</h2>
+        <p>명조체와 아이보리 톤, 액자형 대표 사진. 어른들께도 편하게 읽히는 정갈한 구성입니다.</p>
+        <a href="themes/classic/" target="_blank" rel="noopener">새 창으로 보기</a>
+      </div>
+    </article>
+    <article class="item">
+      <div class="phone"><iframe src="themes/modern/" title="시안 2 모던 미니멀" loading="lazy"></iframe></div>
+      <div class="meta">
+        <h2><span>02</span>모던 미니멀</h2>
+        <p>화면을 꽉 채운 사진과 큰 영문 타이포, 번호 섹션과 가로 스와이프 갤러리로 구성했습니다.</p>
+        <a href="themes/modern/" target="_blank" rel="noopener">새 창으로 보기</a>
+      </div>
+    </article>
+    <article class="item">
+      <div class="phone"><iframe src="themes/garden/" title="시안 3 보태니컬 가든" loading="lazy"></iframe></div>
+      <div class="meta">
+        <h2><span>03</span>보태니컬 가든</h2>
+        <p>아치형 사진 프레임과 세이지 그린, 잎 장식. 봄·야외 예식에 어울리는 부드러운 분위기입니다.</p>
+        <a href="themes/garden/" target="_blank" rel="noopener">새 창으로 보기</a>
+      </div>
+    </article>
+    <article class="item">
+      <div class="phone"><iframe src="themes/film/" title="시안 4 필름 무드" loading="lazy"></iframe></div>
+      <div class="meta">
+        <h2><span>04</span>필름 무드</h2>
+        <p>어두운 배경과 영화 크레딧 구성, 필름 스트립 갤러리. 저녁 예식이나 감성 사진에 어울립니다.</p>
+        <a href="themes/film/" target="_blank" rel="noopener">새 창으로 보기</a>
+      </div>
+    </article>
+    <article class="item">
+      <div class="phone"><iframe src="themes/crayon/" title="시안 5 크레파스" loading="lazy"></iframe></div>
+      <div class="meta">
+        <h2><span>05</span>크레파스</h2>
+        <p>손글씨체와 파스텔 크레파스 그림, 테이프 붙인 폴라로이드와 스티커. 아기자기하고 밝은 분위기입니다.</p>
+        <a href="themes/crayon/" target="_blank" rel="noopener">새 창으로 보기</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

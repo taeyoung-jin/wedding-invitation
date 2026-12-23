@@ -2,8 +2,10 @@
   'use strict';
 
   const W = window.WEDDING;
-  const IMG_BASE = '../../assets/img/photos/';
-  const ICON_BASE = '../../assets/img/icons/';
+  // 이 파일(assets/js/app.js)의 위치를 기준으로 이미지 경로를 정한다 (어느 주소에서 열어도 동일)
+  const IMG_ROOT = new URL('../img/', document.currentScript.src).href;
+  const IMG_BASE = `${IMG_ROOT}photos/`;
+  const ICON_BASE = `${IMG_ROOT}icons/`;
 
   const DAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
   const DAYS_EN = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];

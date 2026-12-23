@@ -2,76 +2,106 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>모바일 청첩장 시안</title>
-  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>모바일 청첩장</title>
+  <meta name="description" content="2027년 3월 13일 토요일 오후 12시 30분, 페이지웨딩&amp;파티 6층 클래식홀">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="진태영 ♥ 곽성은 결혼합니다">
+  <meta property="og:description" content="2027년 3월 13일 토요일 오후 12시 30분, 페이지웨딩&amp;파티 6층 클래식홀">
+  <meta property="og:image" content="https://taeyoung-jin.github.io/wedding-invitation/assets/img/photos/og-2.jpg">
+  <meta name="theme-color" content="#fbfbf9">
+  <!-- 주소 끝에 / 가 없으면 상대 경로가 어긋나므로 / 를 추가한 주소로 이동 -->
+  <script>if (!/(\/|\.html)$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-  <style>
-    :root { --bg: #ecebe8; --text: #1c1c1c; --muted: #6f6e6a; --line: #d6d4cf; --card: #f7f6f3; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans KR', sans-serif; word-break: keep-all; }
-    header { max-width: 1320px; margin: 0 auto; padding: 48px 16px 24px; }
-    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -.02em; }
-    header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 20px; max-width: 1320px; margin: 0 auto; padding: 16px 16px 64px; }
-    .item { display: flex; flex-direction: column; align-items: center; }
-    .phone { position: relative; width: 300px; height: 626px; padding: 0; border: 10px solid #111; border-radius: 44px; background: #111; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, .14); }
-    .phone iframe { width: 390px; height: 844px; border: 0; transform: scale(.7179); transform-origin: 0 0; background: #fff; }
-    .meta { width: 300px; margin-top: 18px; }
-    .meta h2 { margin: 0; font-size: 17px; }
-    .meta h2 span { margin-right: 6px; color: var(--muted); font-weight: 400; }
-    .meta p { margin: 6px 0 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .meta a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; text-decoration: none; }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="themes/classic/style.css">
 </head>
-<body>
-  <header>
-    <h1>모바일 청첩장 시안</h1>
-    <p>휴대폰 화면 안에서 직접 스크롤해 볼 수 있습니다. 실제 기기에서는 각 시안의 '새 창으로 보기'를 눌러 확인해 주세요.</p>
-  </header>
-  <main class="grid">
-    <article class="item">
-      <div class="phone"><iframe src="themes/classic/" title="시안 1 클래식 아이보리" loading="lazy"></iframe></div>
-      <div class="meta">
-        <h2><span>01</span>클래식 아이보리</h2>
-        <p>명조체와 아이보리 톤, 액자형 대표 사진. 어른들께도 편하게 읽히는 정갈한 구성입니다.</p>
-        <a href="themes/classic/" target="_blank" rel="noopener">새 창으로 보기</a>
+<body data-theme="classic">
+  <main class="invitation">
+    <header class="cover">
+      <figure class="cover-photo">
+        <img data-photo="cover" alt="신랑 신부 메인 사진" fetchpriority="high">
+      </figure>
+      <h1 class="cover-names">
+        <span data-bind="groom.name"></span>
+        <span class="cover-and">그리고</span>
+        <span data-bind="bride.name"></span>
+      </h1>
+      <p class="cover-info">
+        <span data-bind="date.full"></span> <span data-bind="date.time"></span><br>
+        <span data-bind="venue.name"></span> <span data-bind="venue.hall"></span>
+      </p>
+    </header>
+
+    <section class="greeting reveal">
+      <h2 class="section-title">초대합니다</h2>
+      <div class="greeting-text" id="greeting"></div>
+      <div class="ornament" aria-hidden="true"></div>
+      <div class="family" id="family"></div>
+    </section>
+
+    <section class="when reveal">
+      <h2 class="section-title">예식 일정</h2>
+      <p class="when-time"><span data-bind="date.full"></span> <span data-bind="date.time"></span></p>
+      <div class="calendar" id="calendar"></div>
+      <div class="countdown" id="countdown">
+        <div><strong data-unit="d">0</strong><span>DAYS</span></div>
+        <div><strong data-unit="h">00</strong><span>HOUR</span></div>
+        <div><strong data-unit="m">00</strong><span>MIN</span></div>
+        <div><strong data-unit="s">00</strong><span>SEC</span></div>
       </div>
-    </article>
-    <article class="item">
-      <div class="phone"><iframe src="themes/modern/" title="시안 2 모던 미니멀" loading="lazy"></iframe></div>
-      <div class="meta">
-        <h2><span>02</span>모던 미니멀</h2>
-        <p>화면을 꽉 채운 사진과 큰 영문 타이포, 번호 섹션과 가로 스와이프 갤러리로 구성했습니다.</p>
-        <a href="themes/modern/" target="_blank" rel="noopener">새 창으로 보기</a>
+      <p class="dday-text" data-bind="dday.text"></p>
+    </section>
+
+    <section class="gallery-section reveal">
+      <h2 class="section-title">갤러리</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="location reveal">
+      <h2 class="section-title">오시는 길</h2>
+      <p class="venue-name"><span data-bind="venue.name"></span> <span data-bind="venue.hall"></span></p>
+      <p class="venue-address">
+        <span data-bind="venue.address"></span>
+        <button class="text-btn" type="button" data-action="copy-address">주소 복사</button>
+      </p>
+      <div class="map" id="map" role="img" aria-label="예식장 위치 안내 지도">
+        <div class="map-fallback"><span class="map-pin"></span><span class="map-place" data-bind="venue.name"></span></div>
       </div>
-    </article>
-    <article class="item">
-      <div class="phone"><iframe src="themes/garden/" title="시안 3 보태니컬 가든" loading="lazy"></iframe></div>
-      <div class="meta">
-        <h2><span>03</span>보태니컬 가든</h2>
-        <p>아치형 사진 프레임과 세이지 그린, 잎 장식. 봄·야외 예식에 어울리는 부드러운 분위기입니다.</p>
-        <a href="themes/garden/" target="_blank" rel="noopener">새 창으로 보기</a>
+      <div class="map-buttons" id="map-buttons"></div>
+      <div class="transport" id="transport"></div>
+    </section>
+
+    <section class="info-section reveal">
+      <h2 class="section-title">주차 안내</h2>
+      <div id="info"></div>
+    </section>
+
+
+    <section class="guestbook-section reveal">
+      <h2 class="section-title">방명록</h2>
+      <div id="guestbook"></div>
+    </section>
+
+    <section class="account reveal">
+      <h2 class="section-title">마음 전하실 곳</h2>
+      <p class="section-desc">보내주시는 따뜻한 축하의 마음<br>오래 간직하며 살겠습니다.</p>
+      <div id="accounts"></div>
+    </section>
+
+    <footer class="closing reveal">
+      <p class="closing-text">귀한 걸음으로 축복해 주시는<br>모든 분들께 감사드립니다.</p>
+      <p class="closing-names"><span data-bind="groom.firstName"></span> · <span data-bind="bride.firstName"></span></p>
+      <div class="share-buttons">
+        <button class="btn btn--solid" type="button" data-action="share">청첩장 공유하기</button>
+        <button class="btn" type="button" data-action="copy-link">링크 복사</button>
       </div>
-    </article>
-    <article class="item">
-      <div class="phone"><iframe src="themes/film/" title="시안 4 필름 무드" loading="lazy"></iframe></div>
-      <div class="meta">
-        <h2><span>04</span>필름 무드</h2>
-        <p>어두운 배경과 영화 크레딧 구성, 필름 스트립 갤러리. 저녁 예식이나 감성 사진에 어울립니다.</p>
-        <a href="themes/film/" target="_blank" rel="noopener">새 창으로 보기</a>
-      </div>
-    </article>
-    <article class="item">
-      <div class="phone"><iframe src="themes/crayon/" title="시안 5 크레파스" loading="lazy"></iframe></div>
-      <div class="meta">
-        <h2><span>05</span>크레파스</h2>
-        <p>손글씨체와 파스텔 크레파스 그림, 테이프 붙인 폴라로이드와 스티커. 아기자기하고 밝은 분위기입니다.</p>
-        <a href="themes/crayon/" target="_blank" rel="noopener">새 창으로 보기</a>
-      </div>
-    </article>
+    </footer>
   </main>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

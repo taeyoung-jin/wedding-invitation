@@ -5,8 +5,9 @@
 ## 구성
 
 ```
-index.html              시안 4종 비교 페이지 (휴대폰 목업)
-themes/classic/         시안 1. 클래식 아이보리
+index.html              청첩장 본문 (확정한 클래식 시안)
+drafts.html             시안 비교 페이지 (휴대폰 목업)
+themes/classic/         시안 1. 클래식 아이보리 (style.css 사용, 예전 주소는 첫 화면으로 이동)
 themes/modern/          시안 2. 모던 미니멀
 themes/garden/          시안 3. 보태니컬 가든
 themes/film/            시안 4. 필름 무드
