@@ -140,9 +140,13 @@ section { padding: 80px 28px; }
 .info-row dd { margin: 0; color: var(--muted); }
 
 /* ---------- 약도 ---------- */
-.sketch { --sk-parking: #2b6cd9; --sk-shuttle: #e0782a; margin: 0 0 4px; }
+.sketch { --sk-parking: #2b6cd9; --sk-shuttle: #e0782a; --sk-river: rgba(96, 165, 210, .35); --sk-rail: #3f8f6b; margin: 0 0 4px; }
 .sketch-svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); font-family: inherit; }
-.sk-road { fill: var(--map-road); }
+.sk-street { fill: none; stroke: var(--map-road); stroke-width: 14; }
+.sk-street--main { stroke-width: 22; }
+.sk-river { fill: none; stroke: var(--sk-river); stroke-width: 18; }
+.sk-rail { fill: none; stroke: var(--sk-rail); stroke-width: 3; }
+.sk-station { fill: var(--sk-rail); }
 .sk-block { fill: var(--map-bg); }
 .sk-venue { fill: var(--accent); }
 .sk-venue-text { fill: var(--on-accent); font-size: 12px; font-weight: 700; text-anchor: middle; }

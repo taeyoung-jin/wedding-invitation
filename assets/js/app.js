@@ -398,68 +398,73 @@
     return node;
   }
 
-  // 약도: 큰길 교차로 기준의 단순 배치도 (실제 축척 아님)
-  function buildSketch(t) {
-    const s = t.sketch || {};
+  // 약도: 페이지웨딩 공식 약도를 북쪽이 위로 오게 옮긴 개략도 (실제 축척 아님)
+  function buildSketch() {
     const svg = svgEl('svg', {
-      viewBox: '0 0 340 240', class: 'sketch-svg', role: 'img',
-      'aria-label': `약도. ${W.venue.name} 건물 지하에 제1주차장이 있고, ${s.roadV || '도로'} 건너편에 제2주차장과 셔틀버스 정류장이 있습니다.`
+      viewBox: '0 0 340 250', class: 'sketch-svg', role: 'img',
+      'aria-label': `약도. 백옥대로 옆에 ${W.venue.name}와 제1주차장이 있고, 경안천과 고진역 건너 경안천로 옆에 제2주차장과 셔틀버스 정류장이 있습니다.`
     });
     const add = (...nodes) => nodes.forEach((n) => svg.appendChild(n));
 
     const defs = svgEl('defs');
-    const marker = svgEl('marker', { id: 'sk-arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' });
+    const marker = svgEl('marker', { id: 'sk-arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 11, markerHeight: 11, orient: 'auto', markerUnits: 'userSpaceOnUse' });
     marker.appendChild(svgEl('path', { d: 'M0,0 L10,5 L0,10 Z', class: 'sk-arrow' }));
     defs.appendChild(marker);
-    add(defs, svgEl('rect', { width: 340, height: 240, class: 'sk-road' }));
 
-    // 블록 사이 빈 곳이 도로가 된다 (가로 y 140~162, 세로 x 200~220)
-    [[0, 0, 200, 140], [220, 0, 120, 140], [0, 162, 200, 78], [220, 162, 120, 78]]
-      .forEach(([x, y, w, h]) => add(svgEl('rect', { x, y, width: w, height: h, rx: 4, class: 'sk-block' })));
-    if (s.roadH) add(svgEl('text', { x: 10, y: 154.5, class: 'sk-road-label' }, s.roadH));
-    if (s.roadV) add(svgEl('text', { transform: 'translate(207 172) rotate(90)', class: 'sk-road-label' }, s.roadV));
-
-    // 예식장과 제1주차장 (건물 지하)
+    // 배경, 경안천, 도로(백옥대로, 경안천로, 다리), 경전철
     add(
-      svgEl('rect', { x: 28, y: 36, width: 140, height: 60, rx: 4, class: 'sk-venue' }),
-      svgEl('text', { x: 98, y: 70, class: 'sk-venue-text' }, W.venue.name),
-      svgEl('circle', { cx: 42, cy: 118, r: 11, class: 'sk-badge' }),
-      svgEl('text', { x: 42, y: 121.5, class: 'sk-badge-text' }, 'P1'),
-      svgEl('text', { x: 58, y: 122, class: 'sk-label' }, '제1주차장 (건물 지하)')
+      defs,
+      svgEl('rect', { width: 340, height: 250, class: 'sk-block' }),
+      svgEl('path', { d: 'M142,250 V196 L215,0', class: 'sk-river' }),
+      svgEl('path', { d: 'M34,0 V250', class: 'sk-street sk-street--main' }),
+      svgEl('path', { d: 'M208,250 V196 L276,0', class: 'sk-street' }),
+      svgEl('path', { d: 'M34,196 H340', class: 'sk-street' }),
+      svgEl('path', { d: 'M172,250 V196 L245,0', class: 'sk-rail' }),
+      svgEl('text', { transform: 'translate(31 34) rotate(90)', class: 'sk-road-label' }, '백옥대로'),
+      svgEl('text', { transform: 'translate(264 22) rotate(109)', class: 'sk-road-label' }, '경안천로'),
+      svgEl('text', { transform: 'translate(201 26) rotate(110)', class: 'sk-road-label' }, '경안천'),
+      svgEl('text', { x: 50, y: 16, class: 'sk-road-label' }, '↑ 용인IC 방면'),
+      svgEl('text', { x: 50, y: 240, class: 'sk-road-label' }, '↓ 용인터미널 방면')
     );
 
-    // 제2주차장
+    // 셔틀 이동 경로 (제2주차장 → 다리 → 예식장)
+    add(svgEl('path', { d: 'M284,133 H230 L208,196 H34 V125 H48', class: 'sk-route', 'marker-end': 'url(#sk-arrow)' }));
+
+    // 예식장과 제1주차장
     add(
-      svgEl('rect', { x: 238, y: 26, width: 84, height: 62, rx: 4, class: 'sk-lot' }),
-      svgEl('circle', { cx: 280, cy: 57, r: 13, class: 'sk-badge' }),
-      svgEl('text', { x: 280, y: 60.5, class: 'sk-badge-text' }, 'P2'),
-      svgEl('text', { x: 280, y: 105, class: 'sk-label sk-label--center' }, '제2주차장')
+      svgEl('rect', { x: 50, y: 104, width: 98, height: 42, rx: 4, class: 'sk-venue' }),
+      svgEl('text', { x: 99, y: 129, class: 'sk-venue-text' }, W.venue.name),
+      svgEl('circle', { cx: 62, cy: 164, r: 10, class: 'sk-badge' }),
+      svgEl('text', { x: 62, y: 167.5, class: 'sk-badge-text' }, 'P1'),
+      svgEl('text', { x: 77, y: 168, class: 'sk-label' }, '제1주차장')
     );
 
-    // 셔틀 정류장과 운행 경로 (정류장 → 큰길 → 예식장)
+    // 제2주차장과 셔틀 정류장
     add(
-      svgEl('path', { d: 'M256,138 V151 H186 V66 H174', class: 'sk-route', 'marker-end': 'url(#sk-arrow)' }),
-      svgEl('rect', { x: 243, y: 119, width: 26, height: 17, rx: 4, class: 'sk-stop' }),
-      svgEl('text', { x: 256, y: 131, class: 'sk-stop-text' }, '셔틀'),
-      svgEl('text', { x: 274, y: 132, class: 'sk-label' }, '셔틀 정류장')
+      svgEl('rect', { x: 262, y: 60, width: 72, height: 58, rx: 4, class: 'sk-lot' }),
+      svgEl('circle', { cx: 298, cy: 80, r: 12, class: 'sk-badge' }),
+      svgEl('text', { x: 298, y: 83.5, class: 'sk-badge-text' }, 'P2'),
+      svgEl('text', { x: 298, y: 108, class: 'sk-label sk-label--center' }, '제2주차장'),
+      svgEl('rect', { x: 284, y: 124, width: 28, height: 18, rx: 4, class: 'sk-stop' }),
+      svgEl('text', { x: 298, y: 136.5, class: 'sk-stop-text' }, '셔틀'),
+      svgEl('text', { x: 298, y: 156, class: 'sk-label sk-label--center' }, '셔틀 정류장')
     );
 
-    if (s.landmark) {
-      add(
-        svgEl('circle', { cx: 28, cy: 200, r: 6, class: 'sk-landmark' }),
-        svgEl('text', { x: 40, y: 204, class: 'sk-label sk-label--muted' }, s.landmark)
-      );
-    }
+    // 고진역, 버스 정류장, 방위
     add(
-      svgEl('path', { d: 'M322,212 L327,224 L322,220.5 L317,224 Z', class: 'sk-north' }),
-      svgEl('text', { x: 322, y: 235, class: 'sk-north-text' }, 'N')
+      svgEl('rect', { x: 163, y: 163, width: 38, height: 17, rx: 8.5, class: 'sk-station' }),
+      svgEl('text', { x: 182, y: 175, class: 'sk-stop-text' }, '고진역'),
+      svgEl('circle', { cx: 55, cy: 81, r: 4, class: 'sk-landmark' }),
+      svgEl('text', { x: 64, y: 84.5, class: 'sk-label sk-label--muted' }, '고진역입구 정류장'),
+      svgEl('path', { d: 'M322,217 L327,229 L322,225.5 L317,229 Z', class: 'sk-north' }),
+      svgEl('text', { x: 322, y: 241, class: 'sk-north-text' }, 'N')
     );
     return svg;
   }
 
   function buildLegend() {
     const ul = el('ul', 'sketch-legend');
-    [['p1', '제1주차장'], ['p2', '제2주차장'], ['stop', '셔틀 정류장'], ['route', '셔틀 운행 경로']].forEach(([key, label]) => {
+    [['p1', '제1주차장'], ['p2', '제2주차장'], ['stop', '셔틀 정류장'], ['route', '셔틀 이동 경로(개략)']].forEach(([key, label]) => {
       const li = el('li');
       const mark = el('span', `legend-mark legend-mark--${key}`);
       mark.setAttribute('aria-hidden', 'true');
@@ -511,7 +516,7 @@
     const t = W.info.traffic;
     if (t.intro) panel.appendChild(el('p', 'info-intro', t.intro));
     const figure = el('figure', 'sketch');
-    figure.append(buildSketch(t), buildLegend());
+    figure.append(buildSketch(), buildLegend());
     panel.appendChild(figure);
     t.parkings.forEach((pk) => panel.appendChild(parkingCard(pk, pk.id === 'p2' ? t.shuttle : null)));
   }
@@ -571,8 +576,8 @@
 
   // 미리보기 모드에서 보여줄 예시 방명록 (저장소 연결 전용, 실제 데이터 아님)
   const DEMO_GUESTBOOK = [
-    { name: '정민지', message: '도윤아 서연아 결혼 진심으로 축하해!\n늘 지금처럼 웃으면서 행복하게 지내길 바라.', createdAt: '2027-04-02T03:00:00Z' },
-    { name: '이현우', message: '두 사람의 새로운 시작을 응원합니다. 예식 날 뵙겠습니다.', createdAt: '2027-03-28T10:00:00Z' }
+    { name: '정민지', message: '태영아 성은아 결혼 진심으로 축하해!\n늘 지금처럼 웃으면서 행복하게 지내길 바라.', createdAt: '2026-12-20T03:00:00Z' },
+    { name: '이현우', message: '두 사람의 새로운 시작을 응원합니다. 예식 날 뵙겠습니다.', createdAt: '2026-12-18T10:00:00Z' }
   ];
 
   // payload 가 있으면 저장(POST), 없으면 조회(GET). API 주소가 없으면 아무것도 저장하지 않는다.
