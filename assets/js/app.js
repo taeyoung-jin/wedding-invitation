@@ -2,8 +2,8 @@
   'use strict';
 
   const W = window.WEDDING;
-  const theme = document.body.dataset.theme;
-  const IMG_BASE = `../../assets/img/${theme}/`;
+  const IMG_BASE = '../../assets/img/photos/';
+  const ICON_BASE = '../../assets/img/icons/';
 
   const DAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
   const DAYS_EN = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
@@ -281,7 +281,7 @@
 
   const MAP_APPS = [
     {
-      id: 'kakao', label: '카카오맵', mark: 'K',
+      id: 'kakao', label: '카카오맵', icon: 'kakaomap.png',
       scheme: 'kakaomap',
       path: (v) => `route?ep=${v.lat},${v.lng}&by=CAR`,
       androidPackage: 'net.daum.android.map',
@@ -289,7 +289,7 @@
       web: (v) => `https://map.kakao.com/link/to/${enc(v.name.replace(/,/g, ' '))},${v.lat},${v.lng}`
     },
     {
-      id: 'tmap', label: '티맵', mark: 'T',
+      id: 'tmap', label: '티맵', icon: 'tmap.png',
       scheme: 'tmap',
       path: (v) => `route?rGoName=${enc(v.name)}&rGoX=${v.lng}&rGoY=${v.lat}`,
       androidPackage: 'com.skt.tmap.ku',
@@ -297,7 +297,7 @@
       web: null
     },
     {
-      id: 'naver', label: '네이버 지도', mark: 'N',
+      id: 'naver', label: '네이버 지도', icon: 'navermap.png',
       scheme: 'nmap',
       path: (v) => `route/car?dlat=${v.lat}&dlng=${v.lng}&dname=${enc(v.name)}&appname=${enc(APP_NAME)}`,
       androidPackage: 'com.nhn.android.nmap',
@@ -347,8 +347,9 @@
       const btn = el('button', `map-btn map-btn--${app.id}`);
       btn.type = 'button';
       btn.setAttribute('aria-label', `${dest.name} ${app.label} 길찾기`);
-      const mark = el('span', `map-mark map-mark--${app.id}`, app.mark);
-      mark.setAttribute('aria-hidden', 'true');
+      const mark = el('img', 'map-mark');
+      mark.src = ICON_BASE + app.icon;
+      mark.alt = '';
       btn.append(mark, el('span', 'map-label', app.label));
       btn.addEventListener('click', () => launchMap(app, dest));
       root.appendChild(btn);
@@ -362,7 +363,14 @@
 
   function renderMap() {
     const root = $('#map');
-    if (!root || !W.kakaoMapKey) return;
+    if (!root) return;
+    if (!W.kakaoMapKey) {
+      root.classList.add('map--sketch');
+      root.removeAttribute('role');
+      root.removeAttribute('aria-label');
+      root.replaceChildren(buildSketch('route'));
+      return;
+    }
     const script = document.createElement('script');
     script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${enc(W.kakaoMapKey)}&autoload=false`;
     script.onload = () => {
@@ -399,17 +407,24 @@
   }
 
   // 약도: 페이지웨딩 공식 약도를 북쪽이 위로 오게 옮긴 개략도 (실제 축척 아님)
-  function buildSketch() {
+  // mode: 'route' 오시는 길(차, 지하철 동선) / 'parking' 교통 탭(주차장, 셔틀)
+  function buildSketch(mode) {
+    const isRoute = mode === 'route';
     const svg = svgEl('svg', {
       viewBox: '0 0 340 250', class: 'sketch-svg', role: 'img',
-      'aria-label': `약도. 백옥대로 옆에 ${W.venue.name}와 제1주차장이 있고, 경안천과 고진역 건너 경안천로 옆에 제2주차장과 셔틀버스 정류장이 있습니다.`
+      'aria-label': isRoute
+        ? `약도. 용인IC에서 백옥대로를 따라 내려와 사거리에서 유턴하면 오른쪽에 ${W.venue.name}가 있습니다. 고진역에서는 경안천 다리를 건너 걸어서 2분 거리입니다.`
+        : `약도. 백옥대로 옆에 ${W.venue.name}와 제1주차장이 있고, 경안천과 고진역 건너 경안천로 옆에 제2주차장과 셔틀버스 정류장이 있습니다.`
     });
     const add = (...nodes) => nodes.forEach((n) => svg.appendChild(n));
 
     const defs = svgEl('defs');
-    const marker = svgEl('marker', { id: 'sk-arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 11, markerHeight: 11, orient: 'auto', markerUnits: 'userSpaceOnUse' });
-    marker.appendChild(svgEl('path', { d: 'M0,0 L10,5 L0,10 Z', class: 'sk-arrow' }));
-    defs.appendChild(marker);
+    const arrow = (kind) => {
+      const marker = svgEl('marker', { id: `sk-arrow-${kind}`, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 11, markerHeight: 11, orient: 'auto', markerUnits: 'userSpaceOnUse' });
+      marker.appendChild(svgEl('path', { d: 'M0,0 L10,5 L0,10 Z', class: `sk-arrow sk-arrow--${kind}` }));
+      defs.appendChild(marker);
+    };
+    (isRoute ? ['car', 'walk'] : ['shuttle']).forEach(arrow);
 
     // 배경, 경안천, 도로(백옥대로, 경안천로, 다리), 경전철
     add(
@@ -420,35 +435,47 @@
       svgEl('path', { d: 'M208,250 V196 L276,0', class: 'sk-street' }),
       svgEl('path', { d: 'M34,196 H340', class: 'sk-street' }),
       svgEl('path', { d: 'M172,250 V196 L245,0', class: 'sk-rail' }),
-      svgEl('text', { transform: 'translate(31 34) rotate(90)', class: 'sk-road-label' }, '백옥대로'),
+      svgEl('text', { transform: `translate(31 ${isRoute ? 208 : 34}) rotate(90)`, class: 'sk-road-label' }, '백옥대로'),
       svgEl('text', { transform: 'translate(264 22) rotate(109)', class: 'sk-road-label' }, '경안천로'),
       svgEl('text', { transform: 'translate(201 26) rotate(110)', class: 'sk-road-label' }, '경안천'),
       svgEl('text', { x: 50, y: 16, class: 'sk-road-label' }, '↑ 용인IC 방면'),
       svgEl('text', { x: 50, y: 240, class: 'sk-road-label' }, '↓ 용인터미널 방면')
     );
 
-    // 셔틀 이동 경로 (제2주차장 → 다리 → 예식장)
-    add(svgEl('path', { d: 'M284,133 H230 L208,196 H34 V125 H48', class: 'sk-route', 'marker-end': 'url(#sk-arrow)' }));
-
-    // 예식장과 제1주차장
+    // 예식장
     add(
       svgEl('rect', { x: 50, y: 104, width: 98, height: 42, rx: 4, class: 'sk-venue' }),
-      svgEl('text', { x: 99, y: 129, class: 'sk-venue-text' }, W.venue.name),
-      svgEl('circle', { cx: 62, cy: 164, r: 10, class: 'sk-badge' }),
-      svgEl('text', { x: 62, y: 167.5, class: 'sk-badge-text' }, 'P1'),
-      svgEl('text', { x: 77, y: 168, class: 'sk-label' }, '제1주차장')
+      svgEl('text', { x: 99, y: 129, class: 'sk-venue-text' }, W.venue.name)
     );
 
-    // 제2주차장과 셔틀 정류장
-    add(
-      svgEl('rect', { x: 262, y: 60, width: 72, height: 58, rx: 4, class: 'sk-lot' }),
-      svgEl('circle', { cx: 298, cy: 80, r: 12, class: 'sk-badge' }),
-      svgEl('text', { x: 298, y: 83.5, class: 'sk-badge-text' }, 'P2'),
-      svgEl('text', { x: 298, y: 108, class: 'sk-label sk-label--center' }, '제2주차장'),
-      svgEl('rect', { x: 284, y: 124, width: 28, height: 18, rx: 4, class: 'sk-stop' }),
-      svgEl('text', { x: 298, y: 136.5, class: 'sk-stop-text' }, '셔틀'),
-      svgEl('text', { x: 298, y: 156, class: 'sk-label sk-label--center' }, '셔틀 정류장')
-    );
+    if (isRoute) {
+      // 차: 용인IC → 사거리 유턴 → 예식장 / 도보: 고진역 → 다리 → 예식장
+      add(
+        svgEl('path', { d: 'M28.5,4 V190 Q28.5,196 34,196 Q39.5,196 39.5,190 V125 H49', class: 'sk-route sk-route--car', 'marker-end': 'url(#sk-arrow-car)' }),
+        svgEl('path', { d: 'M178,180 V196 H112 V148', class: 'sk-route sk-route--walk', 'marker-end': 'url(#sk-arrow-walk)' }),
+        svgEl('text', { x: 50, y: 188, class: 'sk-label' }, '유턴'),
+        svgEl('text', { x: 106, y: 168, class: 'sk-label sk-label--end' }, '도보 2분'),
+        svgEl('circle', { cx: 55, cy: 216, r: 4, class: 'sk-landmark' }),
+        svgEl('text', { x: 64, y: 219.5, class: 'sk-label sk-label--muted' }, 'S-OIL 주유소'),
+        svgEl('circle', { cx: 268, cy: 100, r: 4, class: 'sk-landmark' }),
+        svgEl('text', { x: 277, y: 103.5, class: 'sk-label sk-label--muted' }, '제2주차장')
+      );
+    } else {
+      // 제1·제2주차장, 셔틀 정류장과 이동 경로 (제2주차장 → 다리 → 예식장)
+      add(
+        svgEl('path', { d: 'M284,133 H230 L208,196 H34 V125 H48', class: 'sk-route', 'marker-end': 'url(#sk-arrow-shuttle)' }),
+        svgEl('circle', { cx: 62, cy: 164, r: 10, class: 'sk-badge' }),
+        svgEl('text', { x: 62, y: 167.5, class: 'sk-badge-text' }, 'P1'),
+        svgEl('text', { x: 77, y: 168, class: 'sk-label' }, '제1주차장'),
+        svgEl('rect', { x: 262, y: 60, width: 72, height: 58, rx: 4, class: 'sk-lot' }),
+        svgEl('circle', { cx: 298, cy: 80, r: 12, class: 'sk-badge' }),
+        svgEl('text', { x: 298, y: 83.5, class: 'sk-badge-text' }, 'P2'),
+        svgEl('text', { x: 298, y: 108, class: 'sk-label sk-label--center' }, '제2주차장'),
+        svgEl('rect', { x: 284, y: 124, width: 28, height: 18, rx: 4, class: 'sk-stop' }),
+        svgEl('text', { x: 298, y: 136.5, class: 'sk-stop-text' }, '셔틀'),
+        svgEl('text', { x: 298, y: 156, class: 'sk-label sk-label--center' }, '셔틀 정류장')
+      );
+    }
 
     // 고진역, 버스 정류장, 방위
     add(
@@ -516,7 +543,7 @@
     const t = W.info.traffic;
     if (t.intro) panel.appendChild(el('p', 'info-intro', t.intro));
     const figure = el('figure', 'sketch');
-    figure.append(buildSketch(), buildLegend());
+    figure.append(buildSketch('parking'), buildLegend());
     panel.appendChild(figure);
     t.parkings.forEach((pk) => panel.appendChild(parkingCard(pk, pk.id === 'p2' ? t.shuttle : null)));
   }
@@ -574,15 +601,9 @@
 
   const API_URL = (W.api && W.api.endpoint) || '';
 
-  // 미리보기 모드에서 보여줄 예시 방명록 (저장소 연결 전용, 실제 데이터 아님)
-  const DEMO_GUESTBOOK = [
-    { name: '정민지', message: '태영아 성은아 결혼 진심으로 축하해!\n늘 지금처럼 웃으면서 행복하게 지내길 바라.', createdAt: '2026-12-20T03:00:00Z' },
-    { name: '이현우', message: '두 사람의 새로운 시작을 응원합니다. 예식 날 뵙겠습니다.', createdAt: '2026-12-18T10:00:00Z' }
-  ];
-
   // payload 가 있으면 저장(POST), 없으면 조회(GET). API 주소가 없으면 아무것도 저장하지 않는다.
   async function api(type, payload) {
-    if (!API_URL) return payload ? { ok: true } : { ok: true, entries: DEMO_GUESTBOOK.slice() };
+    if (!API_URL) return payload ? { ok: true } : { ok: true, entries: [] };
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 10000);
     try {
@@ -695,7 +716,7 @@
 
     list.appendChild(el('li', 'gb-empty', '방명록을 불러오는 중입니다.'));
     api('guestbook')
-      .then((data) => { entries = data.entries || []; draw(); })
+      .then((data) => { entries = (data.entries || []).concat(W.guestbookSamples || []); draw(); })
       .catch(() => { list.replaceChildren(el('li', 'gb-empty', '방명록을 불러오지 못했습니다.')); });
 
     form.addEventListener('submit', async (e) => {

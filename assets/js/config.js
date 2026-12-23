@@ -9,7 +9,7 @@ window.WEDDING = {
   },
   bride: {
     name: '곽성은', firstName: '성은', enName: 'Seongeun',
-    father: '곽성갑', mother: '이희정', relation: '딸'
+    father: '곽경갑', mother: '이희정', relation: '딸'
   },
 
   // 한국 시간 기준
@@ -51,17 +51,17 @@ window.WEDDING = {
         {
           id: 'p1', name: '제1주차장', place: '예식장 건물 주차장',
           address: '경기도 용인시 처인구 백옥대로 1238', lat: 37.24532, lng: 127.21327,
-          notes: ['만차 시 제2주차장을 이용해 주세요.']
+          notes: ['2시간 무료', '만차 시 제2주차장을 이용해 주세요.']
         },
         {
           id: 'p2', name: '제2주차장', place: '구 e삼성자동차학원',
           address: '경기도 용인시 처인구 경안천로 152-3', lat: 37.24577, lng: 127.21537,
-          notes: ['내비게이션에 제2주차장 주소를 입력해 주세요.']
+          notes: ['무료 주차', '내비게이션에 제2주차장 주소를 입력해 주세요.']
         }
       ],
       // 제2주차장 카드에 함께 표시
       shuttle: {
-        lines: ['제2주차장에 주차하신 뒤 예식장 전용 셔틀버스를 이용해 주세요.']
+        lines: ['제2주차장 입구의 셔틀버스 타는 곳에서 탑승해 주세요.', '걸어서는 약 5~7분 거리입니다.']
       }
     }
   },
@@ -69,6 +69,16 @@ window.WEDDING = {
   // 방명록 저장 주소 (backend/apps-script.gs 를 배포한 웹 앱 URL)
   // 비워 두면 미리보기 모드로 동작하며 입력 내용은 저장되지 않습니다.
   api: { endpoint: '' },
+
+  // 방명록에 항상 함께 보이는 예시 글 (실제 하객 글이 위에 표시됨). 비우려면 [] 로 바꾸세요.
+  guestbookSamples: [
+    { name: '지현', message: '두 분 결혼 진심으로 축하드려요!\n늘 지금처럼 웃으면서 행복하세요.', createdAt: '2026-12-22T11:20:00Z' },
+    { name: '준호', message: '드디어 가는구나! 축하한다. 식장에서 보자.', createdAt: '2026-12-22T03:05:00Z' },
+    { name: '수빈', message: '사진이 너무 예뻐요. 꽃길만 걸으세요!', createdAt: '2026-12-21T13:40:00Z' },
+    { name: '민경', message: '따뜻한 봄날의 신랑 신부, 벌써 기대돼요. 결혼 축하합니다.', createdAt: '2026-12-21T02:15:00Z' },
+    { name: '현우', message: '두 사람의 새로운 시작을 응원합니다. 예식 날 뵙겠습니다.', createdAt: '2026-12-20T10:00:00Z' },
+    { name: '다은', message: '서로에게 가장 좋은 친구이자 든든한 가족이 되길 바랄게요.', createdAt: '2026-12-19T05:30:00Z' }
+  ],
 
   accounts: {
     groom: [
@@ -83,11 +93,12 @@ window.WEDDING = {
     ]
   },
 
-  // assets/img/{시안}/ 폴더 기준 파일명. 실제 사진은 jpg/webp 로 교체하세요.
+  // assets/img/photos/ 폴더 기준 파일명 (모든 시안 공통, 웹용으로 줄이고 촬영 정보를 지운 사진)
   photos: {
-    cover: 'cover.svg',
-    gallery: ['01.svg', '02.svg', '03.svg', '04.svg', '05.svg', '06.svg', '07.svg', '08.svg',
-      '09.svg', '10.svg', '11.svg', '12.svg', '13.svg', '14.svg', '15.svg']
+    cover: 'cover.webp',
+    gallery: ['01.webp', '02.webp', '03.webp', '04.webp', '05.webp', '06.webp', '07.webp', '08.webp',
+      '09.webp', '10.webp', '11.webp', '12.webp', '13.webp', '14.webp', '15.webp', '16.webp',
+      '17.webp', '18.webp', '19.webp', '20.webp', '21.webp', '22.webp', '23.webp', '24.webp']
   },
 
   share: {

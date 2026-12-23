@@ -15,7 +15,7 @@ assets/js/config.js     이름·일시·장소·안내사항·계좌 등 모든 
 assets/js/app.js        달력, 카운트다운, 갤러리, 지도 앱 연결, 안내사항 탭·약도, 방명록, 복사·공유
 backend/apps-script.gs  방명록 저장용 Google Apps Script
 assets/css/base.css     공통 구조 스타일
-assets/img/{시안}/      목업 사진 (cover + 01~06)
+assets/img/photos/      사진 (cover + 01~24, 모든 시안 공통)
 ```
 
 ## 로컬에서 보기
@@ -31,7 +31,7 @@ python3 -m http.server 8000
 1. `assets/js/config.js`의 이름, 혼주, 일시, 장소, 좌표, 교통 안내, 계좌번호를 수정합니다.
 2. 장소 좌표(`lat`, `lng`)는 카카오맵에서 장소를 검색한 뒤 공유 링크나 좌표 확인 기능으로 확인합니다. 지도 앱 길찾기 목적지가 이 좌표로 설정됩니다.
 3. 안내사항(`info`)의 식사·주차장·셔틀 문구와 제2주차장 좌표, 약도에 표시할 도로명(`sketch`)을 수정합니다. 약도는 교차로 기준 배치도라 실제 위치 관계가 다르면 `app.js`의 `buildSketch` 좌표를 조정합니다.
-4. 사진은 `assets/img/{시안}/`에 넣고 `photos` 값의 파일명을 바꿉니다. 갤러리는 9장씩 보여 주고 나머지는 '사진 더보기'로 펼칩니다. 웹용으로 가로 1200px 내외, jpg/webp로 줄여서 올리는 것을 권장합니다.
+4. 사진은 `assets/img/photos/`에 넣고 `photos` 값의 파일명을 바꿉니다. 갤러리는 9장씩 보여 주고 나머지는 '사진 더보기'로 펼칩니다. 웹용으로 가로 1200px 내외, jpg/webp로 줄여서 올리는 것을 권장합니다.
 5. 각 시안 `index.html`의 `<meta property="og:...">` 문구를 config 내용과 맞춥니다. 카카오톡 미리보기 이미지는 `og:image`에 **절대 주소의 jpg/png**(예: `https://<아이디>.github.io/wedding-invitation/assets/img/og.jpg`, 1200×630)를 지정해야 표시됩니다.
 
 ## 지도 앱 연결 방식

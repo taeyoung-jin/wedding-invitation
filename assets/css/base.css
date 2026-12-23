@@ -56,7 +56,7 @@ section { padding: 80px 28px; }
 .gallery-item { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: var(--gallery-radius, 0); background: var(--surface); }
 .gallery-item[hidden] { display: none; }
 .gallery-more { width: 100%; margin-top: 16px; }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .4s ease; }
 .gallery-item:active img { transform: scale(.98); }
 
 /* ---------- 지도 ---------- */
@@ -88,10 +88,7 @@ section { padding: 80px 28px; }
   transition: background-color .2s ease;
 }
 .map-btn:active { background: var(--line); }
-.map-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-family: Arial, sans-serif; font-size: 14px; font-weight: 800; }
-.map-mark--kakao { background: #fee500; color: #191919; }
-.map-mark--tmap { background: #0064ff; color: #fff; }
-.map-mark--naver { background: #03c75a; color: #fff; }
+.map-mark { display: block; width: 32px; height: 32px; border-radius: 8px; }
 
 /* ---------- 교통 안내 ---------- */
 .transport { margin-top: 36px; text-align: left; }
@@ -140,7 +137,9 @@ section { padding: 80px 28px; }
 .info-row dd { margin: 0; color: var(--muted); }
 
 /* ---------- 약도 ---------- */
-.sketch { --sk-parking: #2b6cd9; --sk-shuttle: #e0782a; --sk-river: rgba(96, 165, 210, .35); --sk-rail: #3f8f6b; margin: 0 0 4px; }
+.sketch, .map--sketch { --sk-parking: #2b6cd9; --sk-shuttle: #e0782a; --sk-river: rgba(96, 165, 210, .35); --sk-rail: #3f8f6b; }
+.sketch { margin: 0 0 4px; }
+.map--sketch { height: auto; background: none; }
 .sketch-svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); font-family: inherit; }
 .sk-street { fill: none; stroke: var(--map-road); stroke-width: 14; }
 .sk-street--main { stroke-width: 22; }
@@ -157,8 +156,13 @@ section { padding: 80px 28px; }
 .sk-stop-text { fill: #fff; font-size: 9px; font-weight: 700; text-anchor: middle; }
 .sk-route { fill: none; stroke: var(--sk-shuttle); stroke-width: 2.5; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
 .sk-arrow { fill: var(--sk-shuttle); }
+.sk-route--car { stroke: var(--sk-parking); stroke-dasharray: none; }
+.sk-arrow--car { fill: var(--sk-parking); }
+.sk-route--walk { stroke: var(--sk-rail); stroke-dasharray: 1 5; stroke-width: 3; }
+.sk-arrow--walk { fill: var(--sk-rail); }
 .sk-label { fill: var(--text); font-size: 10.5px; font-weight: 600; }
 .sk-label--center { text-anchor: middle; }
+.sk-label--end { text-anchor: end; }
 .sk-label--muted { fill: var(--muted); font-weight: 400; }
 .sk-road-label { fill: var(--muted); font-size: 9px; }
 .sk-landmark { fill: var(--muted); }
@@ -184,7 +188,7 @@ section { padding: 80px 28px; }
 .shuttle-line { font-size: 13px; color: var(--muted); }
 .map-buttons--compact { gap: 6px; margin-top: 14px; }
 .map-buttons--compact .map-btn { flex-direction: row; min-height: 44px; padding: 0 2px; gap: 5px; font-size: 11.5px; letter-spacing: -.02em; white-space: nowrap; }
-.map-buttons--compact .map-mark { width: 20px; height: 20px; border-radius: 6px; font-size: 11px; }
+.map-buttons--compact .map-mark { width: 20px; height: 20px; border-radius: 5px; }
 
 /* ---------- 폼 공통 ---------- */
 .field { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
