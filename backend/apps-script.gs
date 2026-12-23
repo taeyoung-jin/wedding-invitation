@@ -6,6 +6,9 @@
  * 자세한 순서는 README 의 "방명록 연결" 참고.
  *
  * - Guestbook 시트: 방명록 (청첩장에 공개). hidden 열에 Y 를 넣으면 화면에서 숨김
+ * - 아래 OnlyCurrentDoc 은 권한 범위를 이 스프레드시트 하나로 제한한다
+ *
+ * @OnlyCurrentDoc
  */
 
 const SHEET_GUESTBOOK = 'Guestbook';
@@ -20,7 +23,9 @@ function doGet(e) {
   const sheet = getSheet(SHEET_GUESTBOOK, ['createdAt', 'name', 'message', 'hidden']);
   const rows = sheet.getDataRange().getValues().slice(1);
   const entries = rows
-    .filter((r) => String(r[3]).toUpperCase() !== 'Y')
+    // 숨김 처리한 글, 빈 행, 날짜가 잘못된 행은 제외한다
+    .filter((r) => String(r[3]).trim().toUpperCase() !== 'Y')
+    .filter((r) => r[0] && !isNaN(new Date(r[0]).getTime()) && r[1] !== '' && r[2] !== '')
     .map((r) => ({ createdAt: new Date(r[0]).toISOString(), name: String(r[1]), message: String(r[2]) }))
     .reverse()
     .slice(0, MAX_LIST);
@@ -63,9 +68,9 @@ function clean(value, max, allowNewline) {
   return String(value == null ? '' : value).replace(pattern, ' ').trim().slice(0, max);
 }
 
-// 스프레드시트 수식 주입 방지: = + - @ 로 시작하면 앞에 ' 를 붙여 문자열로 저장
+// 앞에 ' 를 추가해 항상 문자열로 저장한다 (수식 주입 방지, 숫자·날짜 자동 변환 방지)
 function escapeCell(v) {
-  return /^[=+\-@]/.test(v) ? "'" + v : v;
+  return "'" + v;
 }
 
 function getSheet(name, header) {
