@@ -735,7 +735,7 @@
 
     list.appendChild(el('li', 'gb-empty', '방명록을 불러오는 중입니다.'));
     api('guestbook')
-      .then((data) => { entries = (data.entries || []).concat(W.guestbookSamples || []); draw(); })
+      .then((data) => { entries = data.entries || []; draw(); })
       .catch(() => { list.replaceChildren(el('li', 'gb-empty', '방명록을 불러오지 못했습니다.')); });
 
     form.addEventListener('submit', async (e) => {
